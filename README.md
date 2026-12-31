@@ -1,58 +1,68 @@
-# Application Météo (Flutter)
+# Application météo (Flutter)
 
-Activité n°4 du cours Développement Mobile (niveau approfondi).
-Réalisée par **Sonieva Oliviera Alphonse**.
+Activité n° 4 du cours de développement mobile (niveau avancé), réalisée par **Sonieva Oliviera Alphonse**.
 
-L'application affiche la météo en temps réel d'une ville grâce à l'API OpenWeather.
+L’application recherche la météo actuelle d’une ville avec l’API OpenWeather.
 
 ## Fonctionnalités
 
 - Recherche par nom de ville
 - Température, ressenti, minimum, maximum et description
-- Humidité, vent, pression et visibilité
-- Heures de lever et de coucher du soleil à l'heure locale de la ville
-- Historique des 5 dernières villes recherchées
-- Messages d'erreur : clé invalide, ville introuvable, limite atteinte et absence de connexion
-- Fond en dégradé qui change selon la météo et apparition des données en fondu
+- Humidité, vitesse et direction du vent, pression et visibilité
+- Heures locales de lever et de coucher du soleil
+- Historique en mémoire des cinq dernières villes recherchées, sans doublon
+- Messages d’erreur pour une clé invalide, une ville introuvable, une limite atteinte, un délai dépassé ou une absence de connexion
+- Dégradé adapté à la météo et apparition progressive des données
 
 ## Technologies
 
-Flutter 3, Dart 3, `http`, `provider`, `intl` et `flutter_animate`.
+- Flutter (SDK `>= 3.47.0`)
+- Dart (`>= 3.14.2 < 4.0.0`)
+- `material_ui`, `http`, `provider`, `intl` et `flutter_animate`
 
-## Architecture (MVC)
+## Architecture
+
+Le projet suit une organisation inspirée du MVC, avec `Provider` pour la gestion de l’état :
 
 ```text
 lib/
-├── main.dart
-├── models/weather_model.dart             # Données de l'API
-├── views/weather_view.dart               # Interface
-├── controllers/weather_controller.dart   # État et logique
-├── services/weather_service.dart         # Appels HTTP
-├── utils/weather_utils.dart              # Formatage
-└── widgets/weather_widgets.dart          # Widgets réutilisables
+├── main.dart                              # Point d’entrée
+├── models/weather_model.dart              # Modèle des données de l’API
+├── views/weather_view.dart                # Interface principale
+├── controllers/weather_controller.dart    # État et logique de présentation
+├── services/weather_service.dart          # Appels HTTP vers OpenWeather
+├── utils/weather_utils.dart               # Formatage et présentation
+└── widgets/weather_widgets.dart            # Widgets réutilisables
 ```
 
 ## Installation et lancement
 
-1. Cloner le dépôt et ouvrir le dossier du projet.
-2. Créer un compte sur [OpenWeather](https://openweathermap.org) et obtenir une clé API.
-3. Installer les dépendances :
+Depuis le dossier `activite_acces_api` :
+
+1. Installer les dépendances :
 
    ```bash
    flutter pub get
    ```
 
-4. Lancer l'application en passant la clé API au démarrage (remplacer `VOTRE_CLE_API`) :
+2. Créer un compte sur [OpenWeather](https://openweathermap.org), puis générer une clé API.
+
+3. Lancer l’application en fournissant la clé au moment de la compilation :
 
    ```bash
    flutter run --dart-define=OWM_KEY=VOTRE_CLE_API
    ```
 
-La clé n'est pas enregistrée dans le dépôt. Ne la publiez pas dans le code ou dans un fichier versionné. Une nouvelle clé peut mettre jusqu'à 2 heures à s'activer.
+La clé n’est pas enregistrée dans le dépôt. Ne la publiez pas dans le code ni dans un fichier versionné. Une nouvelle clé OpenWeather peut prendre jusqu’à deux heures avant d’être active.
 
 ## Vérifications
 
 ```bash
 flutter analyze
+```
+
+Le projet ne contient actuellement aucun fichier de test dans `test/`. La commande suivante peut néanmoins être utilisée lorsqu’un test sera ajouté :
+
+```bash
 flutter test
 ```
