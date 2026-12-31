@@ -53,8 +53,6 @@ Depuis le dossier `activite_acces_api` :
    flutter run --dart-define=OWM_KEY=VOTRE_CLE_API
    ```
 
-La clé n’est pas enregistrée dans le dépôt. Ne la publiez pas dans le code ni dans un fichier versionné. Une nouvelle clé OpenWeather peut prendre jusqu’à deux heures avant d’être active.
-
 ## Vérifications
 
 ```bash
